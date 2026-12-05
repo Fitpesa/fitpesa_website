@@ -19,6 +19,9 @@
         //   /chat/<code> → Play Store, carrying the "Chat with me" code in the
         //                  referrer (utm_content=chat:<code>; the app opens the
         //                  chat with whoever shared it after sign-up)
+        //   /agent/<code> → Play Store, carrying an agent's sticker code in the
+        //                  referrer (utm_content=agent:<code>; the app opens the
+        //                  agent's card after sign-up)
         (function () {
             var path = window.location.pathname;
             var store = 'https://play.google.com/store/apps/details?id=com.fitpesa.mobile';
@@ -29,6 +32,16 @@
                 // Only a generated chat code is passed on (fc_ + 8 characters).
                 window.location.replace(h && /^fc_[23456789abcdefghjkmnpqrstvwxyz]{8}$/.test(h)
                     ? store + '&referrer=' + encodeURIComponent('utm_source=fitpesa_link&utm_content=chat:' + h)
+                    : store);
+                return;
+            }
+            var agent = path.match(/^\/agent\/([^\/?#]+)\/?$/);
+            if (agent) {
+                var a = null;
+                try { a = decodeURIComponent(agent[1]).toLowerCase(); } catch (e) {}
+                // Only a generated sticker code is passed on (ag_ + 8 characters).
+                window.location.replace(a && /^ag_[23456789abcdefghjkmnpqrstvwxyz]{8}$/.test(a)
+                    ? store + '&referrer=' + encodeURIComponent('utm_source=fitpesa_link&utm_content=agent:' + a)
                     : store);
                 return;
             }
